@@ -1,0 +1,27 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "python -I context/print_files.py context/ALWAYS_LOADED.md context/RULES_CHECKLIST.md" }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          { "type": "command", "command": "python -I context/print_files.py context/EVERY_MESSAGE.md context/RULES_CHECKLIST.md" }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          { "type": "command", "command": "python -I hooks/ffmpeg_guard.py" }
+        ]
+      }
+    ]
+  }
+}
